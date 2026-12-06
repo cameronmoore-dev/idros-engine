@@ -1,5 +1,7 @@
 #pragma once
 
+#include <string>
+
 #include "entity_manager.h"
 #include "component_manager.h"
 
@@ -14,6 +16,7 @@ namespace idrs
         Entity create();
         void destroy(Entity entity);
         void destroyAll();
+        Entity getFirstEntityWithTag(const std::string &tag);
 
         template<typename T>
         T &add(Entity entity);

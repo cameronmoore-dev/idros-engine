@@ -28,11 +28,6 @@ namespace idrs
 
     void LinuxAudioEngine::play(Sound &sound)
     {
-        if (sound.id != INACTIVE_ID)
-        {
-            return;
-        }
-
         LinuxAudioData *data = getFreeSlot(sound.id);
         data->streamEvents.version = PW_VERSION_STREAM_EVENTS;
         data->streamEvents.process = onProcessSound;

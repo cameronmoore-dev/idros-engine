@@ -275,6 +275,13 @@ namespace idrs
 
     namespace math
     {
+        const f32 distance(const Vec3f &a, const Vec3f &b)
+        {
+            f32 x = (b.x - a.x) * (b.x - a.x);
+            f32 y = (b.y - a.y) * (b.y - a.y);
+            return sqrtf(x + y);
+        }
+
         const f32 degToRad(const f32 deg)
         {
             return deg * (pi / 180.f);

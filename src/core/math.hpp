@@ -116,6 +116,7 @@ namespace idrs
 
     namespace math
     {
+        const f32 distance(const Vec3f &a, const Vec3f &b);
         const f32 degToRad(const f32 deg);
         const f32 dot(const Vec3f &a, const Vec3f &b);
         const f32 dot(const Vec2f &a, const Vec2f &b);
