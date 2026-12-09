@@ -31,6 +31,11 @@ namespace idrs
         return m_deltaTime;
     }
 
+    const f32 Time::timeSinceStart()
+    {
+        return m_timeSinceStart;
+    }
+
     void Time::updateTimestep()
     {
         m_clock.stop();
@@ -43,6 +48,7 @@ namespace idrs
         }
 
         m_lag += m_deltaTime * m_timescale;
+        m_timeSinceStart += m_deltaTime;
     }
 
     void Time::setTimescale(f32 scale)

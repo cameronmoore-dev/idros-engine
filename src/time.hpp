@@ -13,6 +13,7 @@ namespace idrs
 
         const f32 deltaTime();
         const f32 unscaledDeltaTime();
+        const f32 timeSinceStart();
         const bool doUpdate();
 
         void setTimescale(f32 scale);
@@ -23,6 +24,7 @@ namespace idrs
         f32 m_timescale;
         f32 m_lag;
         f32 m_fixedDT;
+        f32 m_timeSinceStart;
 
     private:
         void updateTimestep();

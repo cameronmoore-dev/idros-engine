@@ -13,8 +13,9 @@ namespace idrs
     {
         std::shared_ptr<Shader> resource = std::make_shared<Shader>();
         resource->load(vpath.string(), fpath.string());
+        std::string shader_name = getResourceName(vpath) + "_" + getResourceName(fpath);
 
-        return add<Shader>(vpath, resource);
+        return add<Shader>(shader_name, resource);
     }
 
     template <typename T, typename... Args>
@@ -23,7 +24,7 @@ namespace idrs
         std::shared_ptr<T> resource = std::make_shared<T>();
         resource->load(path.string(), std::forward<Args>(args)...);
 
-        return add<T>(path, resource);
+        return add<T>(getResourceName(path), resource);
     }
 
     template<typename T, typename... Args>
@@ -59,9 +60,9 @@ namespace idrs
     }
 
     template <typename T>
-    T &ResourceManager::add(const std::filesystem::path &path, std::shared_ptr<T> resource)
+    T &ResourceManager::add(const std::string &resName, std::shared_ptr<T> resource)
     {
-        u64 key = hash(getResourceName(path.string()));
+        u64 key = hash(resName);
         if (m_flag == LoadFlag::Common)
         {
             m_commonResources.emplace(key, resource);
@@ -127,11 +128,11 @@ namespace idrs
     template Font &ResourceManager::getResource<Font>(const std::string &);
     template SpriteAnimation &ResourceManager::getResource<SpriteAnimation>(const std::string &);
 
-    template Texture &ResourceManager::add<Texture>(const std::filesystem::path&, std::shared_ptr<Texture>);
-    template Image &ResourceManager::add<Image>(const std::filesystem::path&, std::shared_ptr<Image>);
-    template Shader &ResourceManager::add<Shader>(const std::filesystem::path&, std::shared_ptr<Shader>);
-    template Music &ResourceManager::add<Music>(const std::filesystem::path&, std::shared_ptr<Music>);
-    template Sound &ResourceManager::add<Sound>(const std::filesystem::path&, std::shared_ptr<Sound>);
-    template Font &ResourceManager::add<Font>(const std::filesystem::path&, std::shared_ptr<Font>);
-    template SpriteAnimation &ResourceManager::add<SpriteAnimation>(const std::filesystem::path&, std::shared_ptr<SpriteAnimation>);
+    template Texture &ResourceManager::add<Texture>(const std::string&, std::shared_ptr<Texture>);
+    template Image &ResourceManager::add<Image>(const std::string&, std::shared_ptr<Image>);
+    template Shader &ResourceManager::add<Shader>(const std::string&, std::shared_ptr<Shader>);
+    template Music &ResourceManager::add<Music>(const std::string&, std::shared_ptr<Music>);
+    template Sound &ResourceManager::add<Sound>(const std::string&, std::shared_ptr<Sound>);
+    template Font &ResourceManager::add<Font>(const std::string&, std::shared_ptr<Font>);
+    template SpriteAnimation &ResourceManager::add<SpriteAnimation>(const std::string&, std::shared_ptr<SpriteAnimation>);
 }

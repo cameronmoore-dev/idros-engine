@@ -65,6 +65,6 @@ namespace idrs
         const std::string getResourceName(const std::string &path);
 
         template <typename T>
-        T &add(const std::filesystem::path &path, std::shared_ptr<T> resource);
+        T &add(const std::string &resName, std::shared_ptr<T> resource);
     };
 }
